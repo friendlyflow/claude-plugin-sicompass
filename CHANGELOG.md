@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.3.5
+
+- On Windows the plugin needs no Visual C++ Redistributable any more: the C runtime is built into it.
+- Dependencies updated.
+
 ## 0.3.4
 
 - A second colon in a session writes a prompt: the project's skills first, then the prompts you sent before. Tab completes the skill you are typing, and Enter puts the prompt in the input line, where Enter sends it. It replaces the skills list.
