@@ -2057,7 +2057,7 @@ mod tutorial_text_tests {
 mod markup_tests {
     use super::*;
     use crate::events::parse_lines;
-    use crate::render::{Conversation, Turn, build, escape_markup, unescape_markup};
+    use crate::render::{Conversation, build, escape_markup, unescape_markup};
     use sicompass_sdk::{markup, tags};
 
     const BOLD: &str = "<b>x</b>";
@@ -2340,6 +2340,8 @@ mod markup_tests {
     /// The id rides in the row and comes back raw. The transcript's file names it, so
     /// it can hold anything a file name can.
     #[test]
+    // Windows forbids `<` and `>` in file names, the only characters the row escapes.
+    #[cfg(unix)]
     fn a_session_id_comes_back_from_its_row_as_it_was() {
         let (_dir, _projects, mut p) = sessions_list("<b>id", "a title");
         let out = p.fetch();
@@ -2420,6 +2422,7 @@ mod markup_tests {
         panic!("the stub would not start");
     }
 
+    #[cfg(unix)]
     fn texts_sent(file: &std::path::Path, count: usize) -> Vec<String> {
         let deadline = std::time::Instant::now() + std::time::Duration::from_secs(5);
         loop {
@@ -2445,6 +2448,8 @@ mod markup_tests {
     #[test]
     #[cfg(unix)]
     fn a_prompt_is_sent_with_its_original_bytes() {
+        use crate::render::Turn;
+
         let dir = tempfile::tempdir().unwrap();
         let root = dir.path().canonicalize().unwrap();
         let (mut p, sent) = recording_child(&root);
